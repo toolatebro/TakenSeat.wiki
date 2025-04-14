@@ -1,13 +1,13 @@
 <h3>원인</h3>
 <ul>
 <li>
-<p>Prometheus는 <code inline="">http://host.docker.internal:19091/actuator/prometheus</code> 를 통해 <strong>Gateway에서 메트릭을 수집</strong>하고 있었음.</p>
+<p>Prometheus는 <code inline="">http://host.docker.internal:19091/actuator/prometheus</code> 를 통해 <strong>Gateway에서 메트릭을 수집</strong>하고 있었음</p>
 </li>
 <li>
-<p>하지만 <strong>Grafana의 Prometheus Data Source를 Gateway 주소(19091)</strong> 로 설정해버림.</p>
+<p>하지만 <strong>Grafana의 Prometheus Data Source를 Gateway 주소(19091)</strong> 로 설정해버림</p>
 </li>
 <li>
-<p>Grafana는 Prometheus에 직접 붙어야 하는데, <strong>게이트웨이에 잘못 연결</strong>되어 있었던 것.</p>
+<p>Grafana는 Prometheus에 직접 붙어야 하는데, <strong>게이트웨이에 잘못 연결</strong>되어 있었던 것</p>
 </li>
 </ul>
 
@@ -25,8 +25,7 @@
 </code></pre>
 <ul>
 <li>
-<p>Prometheus 자체는 정상 작동하고 있었고 <code inline="">/actuator/prometheus</code> 접근도 가능했으나,
-Grafana가 <strong>잘못된 주소</strong>로 요청을 보냄.</p>
+<p>Prometheus 자체는 정상 작동하고 있었고 <code inline="">/actuator/prometheus</code> 접근도 가능했으나, Grafana가 <strong>잘못된 주소</strong>로 요청을 보냄</p>
 </li>
 </ul>
 <br><br>
@@ -39,7 +38,7 @@ Grafana | 메트릭 조회 및 시각화 | http://host.docker.internal:9090 (Pro
 
 
 <blockquote>
-<p><strong>Grafana는 Prometheus에게 직접 메트릭을 요청</strong>해야 한다.</p>
+<p><strong>Grafana는 Prometheus에게 직접 메트릭을 요청</strong>해야 한다</p>
 </blockquote>
 
 

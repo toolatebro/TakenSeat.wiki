@@ -117,6 +117,7 @@ implementation 'io.zipkin.reporter2:zipkin-reporter-brave'
 
 <br>
 
+#### 단일 쿼리
 1) `app=performance-service`:  
    - 이 로그는 `performance-service` 컨테이너(서비스)에서 발생한 로그입니다.  
     - `logback-spring.xml`에서 `label`에 지정한 `app=서비스명` 값을 기준으로 필터링됩니다.
@@ -137,6 +138,14 @@ implementation 'io.zipkin.reporter2:zipkin-reporter-brave'
 > 상황에 따라 필요한 것만 골라서 적용하고, Controller 같은 경우에는 로그 확인하고 싶은 것 추가하시면 돼요.
 > 
 > 쿼리 조건은 순서에 관계없이 자유롭게 조합 가능하며, OR 조건을 추가할 때는 `|~ "A|B"` 와 같이 정규식 기반으로 적용하면 됩니다.
+
+<br>
+
+#### 멀티 쿼리 (다중 서비스 동시에 분석해야 할 때 적용)
+![image](https://github.com/user-attachments/assets/15f7a720-be88-426f-bfa8-a201a90a2c0b)
+
+- Grafana의 Explore 탭에서 A, B, C 등 쿼리를 여러 개 추가하여 각기 다른 서비스의 로그를 동시에 조회할 수 있습니다.
+- 위처럼 각 쿼리를 별도 블록으로 추가하면, 서로 다른 서비스 로그도 동시에 분석 가능하며, 동일한 traceId를 공유하는 경우 서비스 간 호출 흐름도 자연스럽게 연결됩니다.
 
 
 <br>

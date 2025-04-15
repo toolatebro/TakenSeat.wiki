@@ -109,15 +109,18 @@ implementation 'io.zipkin.reporter2:zipkin-reporter-brave'
 
 ### 4. Explore 탭 → 로그 확인 쿼리
 
+> 상황에 따라 필요한 것만 골라서 적용하고, Controller 같은 경우에는 로그 확인하고 싶은 것 추가하시면 돼요.
+> 
+> 쿼리 조건은 순서에 관계없이 자유롭게 조합 가능하며, OR 조건을 추가할 때는 `|~ "A|B"` 와 같이 정규식 기반으로 적용하면 됩니다.
+
+#### 단일 쿼리
+
 ![image](https://github.com/user-attachments/assets/dd248220-cd24-43df-986b-0e19de06ad93)
 
 ```
 {app="performance-service"} |~ "INFO|ERROR" |~ "PerformanceController|PerformanceHallController"
 ```
 
-<br>
-
-#### 단일 쿼리
 1) `app=performance-service`:  
    - 이 로그는 `performance-service` 컨테이너(서비스)에서 발생한 로그입니다.  
     - `logback-spring.xml`에서 `label`에 지정한 `app=서비스명` 값을 기준으로 필터링됩니다.
@@ -132,12 +135,6 @@ implementation 'io.zipkin.reporter2:zipkin-reporter-brave'
 
 3) `|~ "PerformanceController|PerformanceHallController"`:  
     - 로그 메시지 중 `PerformanceController` 또는 `PerformanceHallController` 클래스명(또는 라벨)이 포함된 경우만 출력됩니다.  
-
-<br>
-
-> 상황에 따라 필요한 것만 골라서 적용하고, Controller 같은 경우에는 로그 확인하고 싶은 것 추가하시면 돼요.
-> 
-> 쿼리 조건은 순서에 관계없이 자유롭게 조합 가능하며, OR 조건을 추가할 때는 `|~ "A|B"` 와 같이 정규식 기반으로 적용하면 됩니다.
 
 <br>
 

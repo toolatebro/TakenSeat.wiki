@@ -52,7 +52,7 @@
 - **Redis 인덱싱 상태**: O  
 <br><br>
 
-## 5. TPS 계산
+## TPS 계산
 
 ### ✅ 정의
 - **TPS (Transactions Per Second)**: 초당 처리할 수 있는 요청 수
